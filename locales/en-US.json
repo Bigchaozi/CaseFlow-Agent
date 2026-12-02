@@ -1,0 +1,17 @@
+{
+  "displayName": "CaseFlow Agent",
+  "shortDescription": "Case workflow",
+  "longDescription": "CaseFlow is a workflow agent for property service contract disputes in mainland China. It reads summonses, complaints and evidence files; organizes deadlines, facts, timelines and amounts; builds evidence chains; drafts responses and hearing outlines; and supports post-hearing work, judgment performance and review. Content is marked as recognized, needing verification or unconfirmed. It generates DOCX files with a fixed pleading style and does not replace legal advice or guarantee outcomes.",
+  "developerName": "RenChao",
+  "tryPrompts": [
+    "Share all your case materials and I will help you",
+    "Read my summons, complaint and evidence files",
+    "Summarize my case status, missing files and next steps"
+  ],
+  "skillOverrides": {
+    "caseflow-litigation": {
+      "displayName": "CaseFlow Intake and Workflow",
+      "description": "Read court files, manage facts, amounts and evidence, and draft documents for each litigation stage"
+    }
+  }
+}

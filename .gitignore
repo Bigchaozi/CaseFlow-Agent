@@ -1,0 +1,31 @@
+# System files
+.DS_Store
+Thumbs.db
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Build artifacts
+node_modules/
+dist/
+*.kplugin
+*.skill
+*.zip
+
+# Local credentials and configuration
+.env
+.env.*
+*.pem
+*.key
+*token*
+*secret*
+
+# Real case materials must never be committed
+private-cases/
+real-materials/
+
+# Editor files
+.vscode/
+.idea/

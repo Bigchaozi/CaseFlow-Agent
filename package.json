@@ -1,0 +1,17 @@
+{
+  "name": "caseflow-agent",
+  "version": "0.3.1",
+  "private": true,
+  "description": "CaseFlow Agent legal workflow and fixed-style DOCX generator",
+  "type": "module",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "test": "python3 -m unittest discover -s tests -v",
+    "build:sample": "node skills/caseflow-litigation/scripts/create_legal_docx.js examples/案序文书样式示例.docx"
+  },
+  "dependencies": {
+    "docx": "9.5.1"
+  }
+}
