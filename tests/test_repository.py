@@ -57,6 +57,24 @@ class RepositoryStructureTests(unittest.TestCase):
         self.assertEqual(links, [], f"仓库不应包含符号链接：{links}")
 
 
+class DocumentationTests(unittest.TestCase):
+    def test_requested_cross_platform_guides_are_complete(self):
+        readme = (ROOT / "README.md").read_text(encoding="utf-8")
+        adapters = (ROOT / "adapters" / "README.md").read_text(encoding="utf-8")
+        self.assertNotIn("作为面试或开源作品", readme)
+        for heading in (
+            "### OpenAI Codex（Code X）",
+            "### Gemini",
+            "### Google Antigravity",
+            "### WorkBuddy",
+        ):
+            self.assertIn(heading, readme)
+        for tool in ("OpenAI Codex（Code X）", "Gemini Gem", "Gemini CLI", "Google Antigravity", "WorkBuddy"):
+            self.assertIn(tool, adapters)
+        for required in ("AGENTS.md", ".agents/skills/", "GEMINI.md", "System Prompt", "npm ci"):
+            self.assertIn(required, readme)
+
+
 class PluginManifestTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -65,7 +83,7 @@ class PluginManifestTests(unittest.TestCase):
 
     def test_identity_and_version(self):
         self.assertEqual(self.manifest["name"], "caseflow-agent")
-        self.assertEqual(self.manifest["version"], "0.3.1")
+        self.assertEqual(self.manifest["version"], "0.3.2")
         self.assertEqual(self.manifest["author"], "RenChao")
         self.assertEqual(self.manifest["license"], "MIT")
         self.assertRegex(self.manifest["version"], r"^\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?$")
@@ -302,7 +320,7 @@ class GeneratedDocxTests(unittest.TestCase):
 class EvaluationAndExampleTests(unittest.TestCase):
     def test_eval_cases_are_valid_and_unique(self):
         data = json.loads((ROOT / "evals" / "cases.json").read_text(encoding="utf-8"))
-        self.assertEqual(data["version"], "0.3.1")
+        self.assertEqual(data["version"], "0.3.2")
         cases = data["cases"]
         ids = [case["id"] for case in cases]
         self.assertEqual(len(ids), len(set(ids)))

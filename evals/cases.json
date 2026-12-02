@@ -1,6 +1,6 @@
 {
   "project": "caseflow-agent",
-  "version": "0.3.1",
+  "version": "0.3.2",
   "description": "模型行为回归场景。所有材料均为虚构；运行时应记录目标平台、模型、日期和实际输出，不把静态测试当作模型效果证明。",
   "cases": [
     {
