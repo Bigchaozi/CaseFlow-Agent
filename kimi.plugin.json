@@ -1,6 +1,6 @@
 {
   "name": "caseflow-agent",
-  "version": "0.3.1",
+  "version": "0.3.2",
   "description": "案序 CaseFlow Agent：面向物业服务合同纠纷的材料识别、证据链、文书与案件闭环智能体",
   "keywords": [
     "案序",

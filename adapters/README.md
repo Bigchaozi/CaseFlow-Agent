@@ -7,6 +7,11 @@
 | Kimi Web / Work | 安装 Kimi 插件，加载 `caseflow-litigation` 技能 | 文件能力取决于当前会话 |
 | Kimi Claw | 迁移或同步技能内容 | 不等同于安装完整 Kimi 插件 |
 | Claude / Claude Code | 使用 `AGENT.md`、技能目录及 `adapters/claude/CLAUDE.md` | 按客户端当前技能机制配置 |
+| OpenAI Codex（Code X） | 将 `AGENT.md` 接入 `AGENTS.md`，技能复制到 `.agents/skills/` | 需要终端与文件写入能力才能生成 DOCX |
+| Gemini Gem | 将 `AGENT.md` 放入自定义说明，提供技能和五份参考规则 | 文件与代码执行能力取决于当前账户和客户端 |
+| Gemini CLI | 将 `AGENT.md` 复制为 `GEMINI.md`，在项目中读取技能目录 | 个人账号如已迁移至 Antigravity CLI，应使用对应入口 |
+| Google Antigravity | 技能复制到工作区 `.agents/skills/`，在 Customizations 中确认 | 规则入口与调用方式以当前客户端为准 |
+| WorkBuddy | 桌面版上传或创建 Skill；企业智能体配置 System Prompt 并挂载技能 | 脚本、依赖和输出目录必须存在于实际运行工作区 |
 | 通用自定义智能体 | 将 `AGENT.md` 放入系统提示词，将参考规则放入知识库 | 不自动获得 OCR、DOCX 或持久化能力 |
 | MCP 客户端 | 当前无需 MCP；未来可接独立 MCP Server | 当前版本没有可安装的 MCP 服务 |
 

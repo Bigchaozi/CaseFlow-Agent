@@ -4,7 +4,7 @@
 
 项目发起人与维护署名：**RenChao**  
 开源许可证：**MIT**  
-当前版本：**0.3.1**  
+当前版本：**0.3.2**  
 开源仓库：**https://github.com/Bigchaozi/CaseFlow-Agent**
 
 ## 为什么做案序
@@ -47,8 +47,7 @@
 - 一审或二审答辩状、质证意见、证据目录和争议焦点整理；
 - 庭前准备庭审提纲、发问问题、举证说明与风险提示；
 - 庭后补充意见、裁判文书分析、履行事项和后续争议分流；
-- 新材料到来后，同步更新受影响的时间线、金额、证据链和文书；
-- 作为面试或开源作品，展示“领域规则＋工作流＋文档生成＋自动校验”的智能体工程方法。
+- 新材料到来后，同步更新受影响的时间线、金额、证据链和文书。
 
 暂不直接适用于劳动、租赁、买卖等其他案件类型；扩展前需要增加对应领域规则和评测，不能直接套用物业争议结论。
 
@@ -103,7 +102,7 @@ caseflow-agent/
 
 ### 已创建个人插件
 
-在 Kimi 中进入“插件 → 自定义 → 我创建的”，找到“案序 CaseFlow Agent”，安装后在会话中使用。已经安装旧版时，在插件页面选择 0.3.1；发布新版不会替你自动切换所选版本。
+在 Kimi 中进入“插件 → 自定义 → 我创建的”，找到“案序 CaseFlow Agent”，安装后在会话中使用。已经安装旧版时，在插件页面选择 0.3.2；发布新版不会替你自动切换所选版本。
 
 插件清单中的第一条预填提示词为：
 
@@ -136,6 +135,61 @@ caseflow-agent/
 ### Claude / Claude Code
 
 参考 `adapters/claude/CLAUDE.md`，将通用核心和技能目录接入项目。不同客户端的技能安装方式可能不同，需按当前客户端文档配置。
+
+### OpenAI Codex（Code X）
+
+1. 克隆仓库并用 Codex CLI 或 IDE 扩展打开项目根目录。
+2. 将 `AGENT.md` 复制为根目录的 `AGENTS.md`，让 Codex 自动读取持久项目指令；也可以在 Codex 配置中把 `AGENT.md` 加入 `project_doc_fallback_filenames`，避免维护两份副本。
+3. 将 `skills/caseflow-litigation/` 完整复制到 `.agents/skills/caseflow-litigation/`。必须保留 `SKILL.md`、`references/` 和 `scripts/` 的相对结构。
+4. 启动 Codex，使用 `/skills` 确认已发现 `caseflow-litigation`，再发送“把你手头上的资料都给我，我来帮你干活”，并上传实际材料或虚构演示。
+5. 需要生成 DOCX 时，允许 Codex 在项目终端安装锁定依赖并运行生成脚本；没有终端或文件写入能力时，只能交付文本草稿。
+
+官方说明：[Codex 项目指令](https://developers.openai.com/codex/agent-configuration/agents-md) · [Codex Skills](https://developers.openai.com/codex/customization/overview)
+
+### Gemini
+
+**方式一：Gemini 网页版／Gem**
+
+1. 新建 Gem，命名为“案序 CaseFlow Agent”，将 `AGENT.md` 的角色、工作流和边界要求粘贴到自定义说明。
+2. 将 `skills/caseflow-litigation/SKILL.md` 和五份 `references/` 规则作为配套资料提供；先用 `examples/脱敏演示.md` 测试，不要直接使用真实案件材料做公开演示。
+3. Gem 是否能读取附件、运行代码和生成 DOCX 取决于当前账户与客户端能力。不能实际运行生成脚本时，不得声称已经生成正式 Word 文件。
+
+**方式二：Gemini CLI**
+
+1. 克隆仓库，在项目根目录将 `AGENT.md` 复制为 `GEMINI.md`。
+2. 在项目根目录启动 `gemini`，要求它读取 `skills/caseflow-litigation/SKILL.md`，并按任务需要加载 `references/` 中的规则。
+3. 需要 DOCX 时，在项目终端运行 `npm ci` 和 `npm run build:sample` 验证虚构示例；真实文书仍须使用已确认的内容 JSON。
+4. 如果当前 Google 账号已被引导至 Antigravity CLI，直接使用下一节，不必重复配置 Gemini CLI。
+
+官方说明：[Gemini CLI 与 GEMINI.md](https://github.com/google-gemini/gemini-cli)
+
+### Google Antigravity
+
+1. 将仓库作为工作区打开，把 `skills/caseflow-litigation/` 完整复制到 `<工作区根目录>/.agents/skills/caseflow-litigation/`。
+2. 在 Agent 侧栏的 **Customizations** 中确认技能已被发现；将 `AGENT.md` 中需要长期生效的角色、隐私和人工确认要求加入工作区规则，或明确要求 Agent 开始任务前先读取该文件。
+3. 发送 `/caseflow-litigation` 可显式调用技能，也可以直接发送案件整理任务，由 Agent 根据技能描述自动选择。
+4. 首次使用先运行虚构演示；需要 DOCX 时，保留技能内脚本并在本地终端安装项目依赖。
+
+官方说明：[Antigravity Agent Skills](https://antigravity.google/docs/skills/)
+
+### WorkBuddy
+
+**桌面版／个人工作区**
+
+1. 下载并解压完整项目，在 WorkBuddy 的技能入口上传或创建自定义 Skill，名称使用 `caseflow-litigation`。
+2. 优先保留并上传完整的 `skills/caseflow-litigation/` 目录。如果当前版本只接受单个 `SKILL.md`，先创建技能，再将五份 `references/` 文件放入同一工作区，并要求按需读取；不能只复制一句角色提示来代替完整工作流。
+3. 将 `AGENT.md` 放入可用的自定义指令或工作区说明；没有独立指令入口时，在首次任务中明确要求先读取 `AGENT.md` 和 `SKILL.md`。
+4. 先提供 `examples/脱敏演示.md` 做只读测试。生成 DOCX 需要 WorkBuddy 当前工作区能够访问项目脚本、安装 Node.js 依赖并写入文件，否则只输出可复制的文本结果。
+
+**企业智能体**
+
+1. 进入“企业后台 → 企业智能体”，新建 Agent 并填写名称“案序 CaseFlow Agent”。
+2. 将 `AGENT.md` 的核心内容填入 **System Prompt**，在“技能／专家”中添加自定义 `caseflow-litigation` 技能后发布。
+3. 在 Runtime 或工作区中保留 `references/`、`scripts/`、`package.json` 和 `package-lock.json`；需要 DOCX 时提供 Node.js 18 或更高版本的运行环境。
+
+官方说明：[WorkBuddy 企业智能体](https://www.workbuddy.cn/docs/workbuddy/From-Beginner-to-Expert-Guide/Function-Description/CloudAgent)
+
+以上平台都应先通过虚构演示验证“未收到文件不得假装识别、金额必须复算、正式文书必须实际生成并校验”。不同客户端的按钮和技能入口可能调整，以各自当前官方文档为准。
 
 ### MCP 客户端
 
