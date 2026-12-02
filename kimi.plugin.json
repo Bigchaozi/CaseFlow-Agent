@@ -1,6 +1,6 @@
 {
   "name": "caseflow-agent",
-  "version": "0.3.2",
+  "version": "0.3.3",
   "description": "案序 CaseFlow Agent：面向物业服务合同纠纷的材料识别、证据链、文书与案件闭环智能体",
   "keywords": [
     "案序",
@@ -27,7 +27,7 @@
     "locales": "./locales/",
     "displayName": "案序 CaseFlow Agent",
     "shortDescription": "案件材料与证据闭环",
-    "longDescription": "案序是一款面向中国大陆物业服务合同纠纷的案件工作流智能体。它识别传票、起诉状、证据目录及附件，整理期限、事实、时间线和金额，建立证据与质证链条，生成答辩状、证据目录和庭审提纲，并继续处理庭后补充、裁判履行及复盘。识别内容区分已辨认、待核对和无法确认；正式 DOCX 采用固定法律文书版式并支持结构与分页检查；不替代执业律师的独立判断，不承诺裁判结果。",
+    "longDescription": "案序是一款面向中国大陆物业服务合同纠纷的开源案件工作流智能体，帮助你应对物业服务、物业费、物业合同、单方调价、违约金、租户代缴、公共收益及判决履行等争议。它从传票、应诉通知、起诉状、证据目录及附件的识别开始，协助完成材料盘点、期限事项、事实与时间线、诉请金额复核、证据链与质证、争议焦点、答辩状和证据目录起草、庭审准备、庭后补充、裁判履行及归档。各阶段可输出清单、表格、Markdown 或固定版式 DOCX；无法确认的内容会明确标记，不虚构事实、证据或法律来源，不替代执业律师的独立判断，也不承诺裁判结果。",
     "developerName": "RenChao",
     "iconUrl": "https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/scale.svg",
     "category": "PRODUCTIVITY",
