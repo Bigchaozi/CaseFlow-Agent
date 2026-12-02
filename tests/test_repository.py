@@ -62,6 +62,9 @@ class DocumentationTests(unittest.TestCase):
         readme = (ROOT / "README.md").read_text(encoding="utf-8")
         adapters = (ROOT / "adapters" / "README.md").read_text(encoding="utf-8")
         self.assertNotIn("作为面试或开源作品", readme)
+        self.assertIn("物业服务、物业费、物业合同", readme)
+        self.assertIn("每个阶段都有对应交付物", readme)
+        self.assertIn("固定版式生成 DOCX", readme)
         for heading in (
             "### OpenAI Codex（Code X）",
             "### Gemini",
@@ -83,7 +86,7 @@ class PluginManifestTests(unittest.TestCase):
 
     def test_identity_and_version(self):
         self.assertEqual(self.manifest["name"], "caseflow-agent")
-        self.assertEqual(self.manifest["version"], "0.3.2")
+        self.assertEqual(self.manifest["version"], "0.3.3")
         self.assertEqual(self.manifest["author"], "RenChao")
         self.assertEqual(self.manifest["license"], "MIT")
         self.assertRegex(self.manifest["version"], r"^\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?$")
@@ -320,7 +323,7 @@ class GeneratedDocxTests(unittest.TestCase):
 class EvaluationAndExampleTests(unittest.TestCase):
     def test_eval_cases_are_valid_and_unique(self):
         data = json.loads((ROOT / "evals" / "cases.json").read_text(encoding="utf-8"))
-        self.assertEqual(data["version"], "0.3.2")
+        self.assertEqual(data["version"], "0.3.3")
         cases = data["cases"]
         ids = [case["id"] for case in cases]
         self.assertEqual(len(ids), len(set(ids)))
