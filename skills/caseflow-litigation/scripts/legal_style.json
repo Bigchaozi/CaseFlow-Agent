@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "source": "用户指定附件的格式基准；仅提取版式参数，不保存案件原文或当事人信息",
+  "units": {
+    "fontSize": "half-point（半磅，28 即 14 磅）",
+    "pageAndSpacing": "twip（缇，20 缇即 1 磅）",
+    "line": "lineRule=auto 时为 1/240 倍行距，420 即 1.75 倍"
+  },
+  "font": {
+    "ascii": "Times New Roman",
+    "hAnsi": "Times New Roman",
+    "cs": "Times New Roman",
+    "eastAsia": "宋体"
+  },
+  "page": {
+    "width": 11906,
+    "height": 16838,
+    "margin": {
+      "top": 1440,
+      "right": 1530,
+      "bottom": 1440,
+      "left": 1700,
+      "header": 708,
+      "footer": 708,
+      "gutter": 0
+    },
+    "column": {
+      "space": 720,
+      "count": 1
+    },
+    "grid": {
+      "linePitch": 360,
+      "charSpace": 0
+    }
+  },
+  "title": {
+    "fontSize": 44,
+    "bold": true,
+    "alignment": "center",
+    "spacingAfter": 360,
+    "blankParagraphAfter": true
+  },
+  "body": {
+    "fontSize": 28,
+    "alignment": "both",
+    "firstLine": 561,
+    "spacingAfter": 80,
+    "line": 420,
+    "lineRule": "auto"
+  },
+  "heading1": {
+    "fontSize": 30,
+    "bold": true,
+    "alignment": "both",
+    "spacingBefore": 240,
+    "spacingAfter": 100,
+    "line": 420,
+    "lineRule": "auto",
+    "keepNext": true
+  },
+  "heading2": {
+    "fontSize": 28,
+    "bold": true,
+    "alignment": "both",
+    "spacingBefore": 120,
+    "spacingAfter": 60,
+    "line": 420,
+    "lineRule": "auto",
+    "keepNext": true
+  },
+  "party": {
+    "fontSize": 28,
+    "labelBold": true,
+    "textBold": false,
+    "inheritBodyParagraph": true
+  },
+  "closing": {
+    "salutation": {
+      "fontSize": 28,
+      "spacingBefore": 240,
+      "spacingAfter": 80
+    },
+    "court": {
+      "fontSize": 28,
+      "firstLine": 1123,
+      "spacingAfter": 80,
+      "line": 420,
+      "lineRule": "auto"
+    },
+    "signature": {
+      "fontSize": 28,
+      "alignment": "right",
+      "spacingBefore": 360,
+      "spacingAfter": 120
+    },
+    "date": {
+      "fontSize": 28,
+      "alignment": "right",
+      "spacingAfter": 80,
+      "line": 420,
+      "lineRule": "auto"
+    },
+    "attachmentLabel": {
+      "fontSize": 28,
+      "spacingBefore": 300,
+      "spacingAfter": 60
+    },
+    "attachments": {
+      "fontSize": 28,
+      "firstLine": 0,
+      "spacingAfter": 80,
+      "line": 420,
+      "lineRule": "auto",
+      "numberFormat": "decimal-dot-space"
+    }
+  },
+  "header": {
+    "fontSize": 20,
+    "color": "666666",
+    "alignment": "center",
+    "spacingAfter": 0
+  },
+  "footer": {
+    "fontSize": 20,
+    "alignment": "center",
+    "spacingAfter": 0,
+    "field": "PAGE"
+  }
+}
